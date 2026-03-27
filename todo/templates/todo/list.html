@@ -1,0 +1,120 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<section>
+<a href="/" class="boton-menu" type="button">
+        Todas las tareas
+    </a>
+
+<a href="{% url 'tareas_por_categoria' True %}" class="boton-menu" type="button">
+        Pendientes
+    </a>
+<a href="{% url 'tareas_por_categoria' False %}" class="boton-menu" type="button">
+        Sólo Resueltos
+    </a>
+
+    <br><br>
+
+</section>
+
+
+
+    <!-- ADD TASK -->
+    <form method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+            <input type="text" name="title" placeholder="Añade tu nueva tarea" required>
+            <button type="submit" name="add_task" class="add-btn">+</button>
+        </div>
+    </form>
+
+    <!-- TASK LIST -->
+    {% for todo in todos %}
+    <div class="task">
+
+        <!-- NORMAL TEXT -->
+        <div id="text-{{ todo.id }}" class="task-text">
+            <h2><a href="{% url 'todo_detail' pk=todo.pk %}">{{ todo.title }}</a></h2>
+        </div>
+
+        <!-- EDIT MODE -->
+        <form method="POST"
+              id="edit-{{ todo.id }}"
+              class="edit-form"
+              style="display:none;">
+            {% csrf_token %}
+            <input type="hidden" name="task_id" value="{{ todo.id }}">
+            <input type="text"
+                   name="new_title"
+                   value="{{ todo.title }}"
+                   class="edit-input"
+                   required>
+            <button type="submit"
+                    name="edit_task"
+                    class="btn btn-save">
+                ✔
+            </button>
+        </form>
+
+        <!-- BUTTONS -->
+        <div class="btn-group">
+            {% if todo.pending %}
+                <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="changeP"
+                        class="btn btn-delete">
+                    Pendiente
+                </button>
+            </form>
+            {% else %}
+                <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="changeP"
+                        class="btn btn-save">
+                    Resuelto
+                </button>
+            </form>
+            {% endif %}
+            
+
+            <button type="button"
+                    onclick="enableEdit({{ todo.id }})"
+                    class="btn btn-edit">
+                ✏
+            </button>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="delete_task"
+                        class="btn btn-delete">
+                    🗑
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    {% empty %}
+        <p>No hay tareas en la base de datos</p>
+    {% endfor %}
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <span><strong>Hay registradas {{ task_count }} tareas.</strong></span>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit"
+                    name="clear_all"
+                    class="clear-btn">
+                Eliminar todas
+            </button>
+        </form>
+    </div>
+{% endblock %}

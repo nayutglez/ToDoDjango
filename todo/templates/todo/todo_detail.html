@@ -1,0 +1,76 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<div class="task">
+
+        <!-- NORMAL TEXT -->
+         <!-- <h1>Detalle de la tarea:</h1> -->
+        <div id="text-{{ todo.id }}" class="task-text">
+            
+            <h2> {{ todo.title }}</h2>
+        </div>
+
+        <!-- EDIT MODE -->
+        <form method="POST"
+              id="edit-{{ todo.id }}"
+              class="edit-form"
+              style="display:none;">
+            {% csrf_token %}
+            <input type="hidden" name="task_id" value="{{ todo.id }}">
+            <input type="text"
+                   name="new_title"
+                   value="{{ todo.title }}"
+                   class="edit-input"
+                   required>
+            <button type="submit"
+                    name="edit_task"
+                    class="btn btn-save">
+                ✔
+            </button>
+        </form>
+
+        <!-- BUTTONS -->
+        <div class="btn-group">
+
+            {% if todo.pending %}
+                <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="changeP"
+                        class="btn btn-delete">
+                    Pendiente
+                </button>
+            </form>
+            {% else %}
+                <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="changeP"
+                        class="btn btn-save">
+                    Resuelto
+                </button>
+            </form>
+            {% endif %}
+
+            <button type="button"
+                    onclick="enableEdit({{ todo.id }})"
+                    class="btn btn-edit">
+                ✏
+            </button>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="task_id" value="{{ todo.id }}">
+                <button type="submit"
+                        name="delete_task"
+                        class="btn btn-delete">
+                    🗑
+                </button>
+            </form>
+        </div>
+
+    </div>
+{% endblock %}

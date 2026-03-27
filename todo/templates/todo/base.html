@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+   <!--  <div class="page-header">
+        <h1><a href="/">Ir a página principal</a></h1>
+    </div> -->
+    <div class="todo-container">
+    
+    <h2><a href="/">ToDo App</a></h2>
+    <br>
+        <div class="row">
+            <div class="col-md-8">
+            {% block content %}
+            {% endblock %}
+            </div>
+        </div>
+    </div>
+
+<script>
+function enableEdit(id) {
+    document.getElementById("text-" + id).style.display = "none";
+    document.getElementById("edit-" + id).style.display = "flex";
+}
+</script>
+</body>
+</html>
